@@ -1,0 +1,5 @@
+psycopg[binary]
+ollama
+numpy
+pandas
+streamlit

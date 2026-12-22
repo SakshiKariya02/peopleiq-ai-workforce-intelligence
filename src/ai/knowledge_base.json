@@ -1,0 +1,83 @@
+
+[
+    {
+        "id": "KPI-001",
+        "title": "Headcount Definition",
+        "content": "Headcount measures the number of active employees at the end of the reporting month. It is calculated as the sum of closing_headcount. Headcount is a snapshot metric and should not be summed across reporting months."
+    },
+    {
+        "id": "KPI-002",
+        "title": "Full-Time Equivalent (FTE)",
+        "content": "Full-Time Equivalent measures workforce capacity relative to standard full-time working hours. A full-time employee contributes 1.0 FTE, while a half-time employee contributes 0.5 FTE. Closing FTE is the sum of active employee contract FTE at month-end."
+    },
+    {
+        "id": "KPI-003",
+        "title": "Absence Rate Methodology",
+        "content": "Absence rate is calculated as total absence hours divided by total scheduled working hours, multiplied by 100. Organisational absence rates must be calculated using aggregated hours rather than averaging departmental percentages."
+    },
+    {
+        "id": "KPI-004",
+        "title": "Monthly Attrition Rate",
+        "content": "Monthly attrition rate is calculated as total leavers divided by average monthly headcount, multiplied by 100. Average monthly headcount is calculated by adding opening headcount and closing headcount, then dividing the result by two."
+    },
+    {
+        "id": "KPI-005",
+        "title": "Workforce Movement",
+        "content": "Joiners represent employees hired during the reporting month. Leavers represent employees whose employment ended during the month. Net workforce movement equals joiners minus leavers. Closing headcount equals opening headcount plus joiners minus leavers."
+    },
+    {
+        "id": "KPI-006",
+        "title": "Gross Base Payroll",
+        "content": "Gross base payroll is the sum of contractual gross base pay accrued during the reporting period. It is expressed in GBP and excludes bonuses, pension contributions, deductions and other employer costs."
+    },
+    {
+        "id": "KPI-007",
+        "title": "Working Days Lost",
+        "content": "Equivalent full-time working days lost are calculated by dividing total absence hours by 7.5, representing a standard full-time working day in PeopleIQ. This is not the actual number of employee absence days."
+    },
+    {
+        "id": "KPI-008",
+        "title": "Month-on-Month and Year-on-Year Change",
+        "content": "Month-on-month change compares the current reporting month with the previous month. Year-on-year change compares the current reporting month with the equivalent month in the previous year. Relative percentage change is calculated as current value minus previous value, divided by previous value, multiplied by 100."
+    },
+    {
+        "id": "KPI-009",
+        "title": "Percentage Point Change",
+        "content": "Percentage point change measures the absolute difference between two percentage rates. For example, if the absence rate increases from 4 percent to 5 percent, the increase is 1 percentage point, equivalent to a relative increase of 25 percent."
+    },
+    {
+        "id": "DATA-001",
+        "title": "Data Coverage and Limitations",
+        "content": "PeopleIQ contains synthetic workforce data covering January 2023 to December 2025. The dataset includes 10000 unique employees, 290097 employee-month records, 10 departments, 8 locations and 5 job grades. It contains no real employee identities and must not be used for individual employment decisions."
+    },
+    {
+        "id": "DATA-002",
+        "title": "Workforce Data Architecture",
+        "content": "PeopleIQ uses six relational PostgreSQL tables: employees, workforce_monthly, departments, locations, grades and months. Workforce reporting metrics are provided through the vw_workforce_reporting SQL view, aggregated by month, department, location and grade."
+    },
+    {
+        "id": "DATA-003",
+        "title": "Data Quality and Validation",
+        "content": "The PeopleIQ data pipeline validates primary key uniqueness, foreign key integrity, monthly headcount reconciliation, employment status, FTE consistency and absence hour constraints. Absence hours cannot exceed scheduled working hours."
+    },
+    {
+        "id": "GOV-001",
+        "title": "Responsible Workforce Analytics",
+        "content": "PeopleIQ is designed to support aggregate workforce planning and reporting. AI-generated insights should be verified against source data. Statistical associations do not establish causation. Individual employment decisions should not be automated using this platform."
+    },
+    {
+        "id": "SEC-001",
+        "title": "Database Access Governance",
+        "content": "The PeopleIQ assistant connects through a read-only PostgreSQL user. Approved workforce metrics are retrieved using parameterised SQL queries and allowlisted calculation definitions. The language model must not execute arbitrary SQL or modify source data."
+    },
+    {
+        "id": "AI-001",
+        "title": "PeopleIQ Artificial Intelligence Architecture",
+        "content": "PeopleIQ uses the Qwen3 4B large language model through Ollama for local AI inference. Function calling provides access to verified workforce metrics. Retrieval-Augmented Generation uses the nomic-embed-text embedding model and cosine similarity to retrieve relevant knowledge base documents."
+    },
+    {
+        "id": "AI-002",
+        "title": "AI Reporting Limitations",
+        "content": "PeopleIQ generates responses based on retrieved workforce metrics and knowledge base documents. Language models can produce inaccurate interpretations even when supplied with correct data. All generated reports should be reviewed before being used for business decisions. PeopleIQ must not invent unavailable workforce figures or future predictions."
+    }
+]
